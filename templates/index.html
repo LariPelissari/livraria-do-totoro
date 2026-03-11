@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Livraria do Totoro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="top">
+            <h1>Livraria do Totoro <span class="badge">🐾</span></h1>
+            <p class="subtitle">
+                Conte ao Totoro o que você quer ler e receba uma sugestão personalizada, com capa e acesso direto para
+                comprar.
+            </p>
+        </header>
+
+        <section class="search-box">
+            <form action="/recomendar" method="POST" class="form">
+                <input type="text" name="descricao"
+                    placeholder="Ex: quero algo curto, inteligente e ficção científica..." value="{{ descricao or '' }}"
+                    required />
+                <button type="submit">Pedir sugestão</button>
+            </form>
+
+            {% if resultado %}
+            <div class="result-card">
+                {% if resultado == "Nenhum" %}
+                <p>Não encontramos um livro exato no acervo para essa descrição.</p>
+                {% elif "Erro" in resultado %}
+                <p>Erro ao consultar a IA. Verifique sua chave e tente novamente.</p>
+                {% else %}
+                <div class="rec-row">
+                    <div class="rec-cover">
+                        {% if cover %}
+                        <img src="{{ cover }}" alt="Capa de {{ resultado }}">
+                        {% else %}
+                        <div class="cover-placeholder">SEM CAPA</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="rec-info">
+                        <h2>Indicação: <strong>{{ resultado }}</strong></h2>
+                        <a class="amazon-btn" href="{{ link }}" target="_blank" rel="noopener noreferrer">
+                            Comprar na Amazon 🛒
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="inventory">
+            <h2>Acervo</h2>
+
+            {% for categoria, livros in catalogo_cards.items() %}
+            <h3>{{ categoria.capitalize() }}</h3>
+
+            <div class="grid">
+                {% for b in livros %}
+                <div class="book-card">
+                    <div class="book-cover">
+                        {% if b.cover %}
+                        <img src="{{ b.cover }}" alt="Capa de {{ b.title }}">
+                        {% else %}
+                        <div class="cover-placeholder">SEM CAPA</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="book-title">{{ b.title }}</div>
+
+                    <a class="mini-amazon" href="https://www.amazon.com.br/s?k={{ b.title | urlencode }}"
+                        target="_blank" rel="noopener noreferrer">
+                        Amazon
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+
+    <footer>
+    <div class="footer-content">
+        <p>&copy; 2026 Lari Pelissari - Todos os direitos reservados.</p>
+        <p>Desenvolvido com Python & Flask</p>
+    </div>
+    </footer>
+</body>
+
+</html>
