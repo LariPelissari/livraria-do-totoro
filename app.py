@@ -9,15 +9,13 @@ from dotenv import load_dotenv
 from flask import Flask, render_template, request
 from google import genai
 
-ENV_PATH = Path(__file__).with_name(".env")
-load_dotenv(dotenv_path=ENV_PATH, override=True)
+load_dotenv()  # Carrega o .env se ele existir (seu PC), mas ignora se não existir (Render)
 
 key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
-print("ENV PATH:", ENV_PATH)
-print("API KEY carregada?", bool(key), "| len=", len(key), "| prefix=", key[:6], "| tail=", key[-4:])
 
 if not key:
-    raise RuntimeError("GEMINI_API_KEY/GOOGLE_API_KEY não encontrada no .env")
+    raise RuntimeError("Chave de API não encontrada! Verifique o .env ou o painel do Render.")
+
 client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
 app = Flask(__name__)
 MODEL_ID = "gemini-2.5-flash"
