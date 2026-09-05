@@ -1,23 +1,22 @@
 # 📚 Livraria do Totoro
 
-Aplicação web desenvolvida em **Python + Flask** que utiliza **Inteligência Artificial (Google Gemini)** para recomendar livros com base na descrição do usuário.
+> 🌐 **Acesse a aplicação online:** [livraria-do-totoro.onrender.com](https://livraria-do-totoro.onrender.com/)
 
-O sistema analisa o que o usuário deseja ler e sugere um livro do catálogo disponível, exibindo também a capa e um link direto para compra.
+Aplicação web desenvolvida em **Python** e **Flask** que utiliza Inteligência Artificial Generativa (**Google Gemini**) para recomendar livros com base na descrição ou intenção de leitura do usuário. 
 
-Essa aplicação foi desenvolvida como uma fase da minha pós graduação em Inteligência Artifical e Machine Learning.
+O sistema analisa a solicitação, identifica o livro mais adequado dentro do acervo disponível, exibe a capa dinamicamente e disponibiliza um link direto para compra na Amazon.
+
+> 🎓 *Projeto desenvolvido como parte prática da Pós-Graduação em Inteligência Artificial e Machine Learning.*
 
 ---
 
 ## ✨ Funcionalidades
 
-- 🔎 Recomendação de livros usando **IA generativa**
-- 📖 Catálogo organizado por **categorias**
-- 🖼 Exibição automática de **capas de livros**
-- 🛒 Link direto para compra na **Amazon**
-- 🎨 Interface responsiva com **HTML + CSS**
-- 📚 Sistema híbrido de capas:
-  - OpenLibrary API
-  - Capas locais quando necessário
+- 🔎 **Recomendação Inteligente:** Processamento de linguagem natural via Gemini AI para interpretação de intenção do leitor.
+- 📖 **Catálogo Categorizado:** Organização por gêneros (Fantasia, Ciência, História, Romance, Ficção Científica e Ficção Histórica).
+- 🖼 **Sistema Híbrido de Capas:** Busca dinâmica via Open Library API com *fallback* e cache para capas locais otimizadas.
+- 🛒 **Monetização/Afiliados:** Geração automática de links de busca direta na Amazon.
+- 🎨 **Interface Responsiva:** Layout moderno estilizado em CSS3.
 
 ---
 
@@ -38,14 +37,13 @@ Essa aplicação foi desenvolvida como uma fase da minha pós graduação em Int
 
 ---
 
-## 🧠 Tecnologias utilizadas
+## 🧠 Tecnologias Utilizadas
 
-- Python
-- Flask
-- HTML5
-- CSS3
-- Google Gemini API
-- OpenLibrary API
+- **Backend:** Python 3, Flask, Gunicorn
+- **IA Generativa:** Google Gemini API (`google-genai`)
+- **Frontend:** HTML5, CSS3
+- **APIs & Integrações:** Open Library API, Amazon Search
+- **Hospedagem & CI/CD:** Render, GitHub
 
 ---
 
@@ -144,9 +142,10 @@ Histórico de recomendações
 Deploy online da aplicação
 
 --- 
-### 👨‍💻 Autor
 
-Larissa Pelissari - Desenvolvedora de Software, apaixonada por criar experiências digitais inteligentes e acessíveis.
+###👩‍💻 Autora
+Larissa Pelissari — Desenvolvedora Full Stack, Pós-graduada em Inteligência Artificial & Machine Learning e Pós-graduanda em Engenharia de Software.
 
-🔗 LinkedIn: https://www.linkedin.com/in/laripelissari/ 💻 GitHub: https://github.com/LariPelissari
-Projeto desenvolvido como estudo de Inteligência Artificial aplicada a aplicações web.
+🔗 LinkedIn: linkedin.com/in/laripelissari
+
+💻 GitHub: github.com/LariPelissari
